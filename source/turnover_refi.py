@@ -96,11 +96,11 @@ def combined_log_loss(turn):
     return metric
 
 
-def fit_turnover(data):
+def fit_turnover(data, features=TURN_FEATURES):
     """Turnover model on loans with no reason to refinance; returns it and `data` with a `turn` column added."""
     no_refi = {s: d.filter(pl.col("incentive") <= NO_REFI) for s, d in data.items()}
-    model = fit(TURN_FEATURES, no_refi["train"], no_refi["valid"])
-    return model, {s: d.with_columns(turn=predict(model, TURN_FEATURES, d)) for s, d in data.items()}
+    model = fit(features, no_refi["train"], no_refi["valid"])
+    return model, {s: d.with_columns(turn=predict(model, features, d)) for s, d in data.items()}
 
 
 def fit_refi(features, data):

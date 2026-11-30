@@ -25,6 +25,13 @@ def cpr_by(frame, by, preds, min_rows=2_000):
                  .sort(by))
 
 
+def monthly_miss(frame, p):
+    """Average |predicted − actual| CPR across the months of `frame`, each month counting once. Unlike the gap between
+    overall predicted and actual CPR, a month too fast and a month too slow do not cancel."""
+    d = cpr_by(frame, "t", {"p": p}, min_rows=1)
+    return (d["p"] - d["actual"]).abs().mean()
+
+
 def plot_over_time(frame, preds, held_out=((2019, 2022, "valid"), (2022, 2027, "test"))):
     """Monthly actual vs. predicted CPR. `frame` needs t (months since year 0), prepay and exposure.
     `held_out`: (start year, end year, label) spans to shade, i.e. years the model did not train on."""
@@ -36,7 +43,7 @@ def plot_over_time(frame, preds, held_out=((2019, 2022, "valid"), (2022, 2027, "
     for start, end, label in held_out:
         ax.axvspan(np.datetime64(f"{start}-01-01"), np.datetime64(f"{end}-01-01"), color="#e6e5e0", alpha=0.5, lw=0)
         ax.text(np.datetime64(f"{start}-03-01"), ax.get_ylim()[1] * 0.92, label, color="#52514e")
-    ax.set(title="Monthly CPR: actual vs. predicted (shaded: years the model did not train on)", ylabel="CPR (%)")
+    ax.set(title="Monthly CPR: Actual vs. Predicted")
     ax.legend(loc="upper right")
     fig.tight_layout()
     plt.show()
