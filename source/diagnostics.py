@@ -44,7 +44,7 @@ def plot_over_time(frame, preds, held_out=((2019, 2022, "valid"), (2022, 2027, "
         ax.axvspan(np.datetime64(f"{start}-01-01"), np.datetime64(f"{end}-01-01"), color="#e6e5e0", alpha=0.5, lw=0)
         ax.text(np.datetime64(f"{start}-03-01"), ax.get_ylim()[1] * 0.92, label, color="#52514e")
     ax.set(title="Monthly CPR: Actual vs. Predicted")
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper center")
     fig.tight_layout()
     plt.show()
 
