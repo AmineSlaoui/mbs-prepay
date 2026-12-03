@@ -10,6 +10,8 @@ __pycache__/
 # Data (each user downloads it locally, see README)
 /data/
 
+# slide
+/slides/
 
 # MacOS file settings
 .DS_Store
